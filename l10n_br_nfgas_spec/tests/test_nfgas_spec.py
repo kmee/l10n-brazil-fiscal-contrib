@@ -3,10 +3,14 @@
 
 from importlib import import_module
 
+from nfelib.nfgas.bindings.v1_0.ev_canc_nfgas_v1_00 import (
+    EvCancNfgas,
+    EvCancNfgasDescEvento,
+)
+
 from odoo import fields
 from odoo.tests import TransactionCase, tagged
 
-from ..bindings.v1_0.ev_canc_nfgas_v1_00 import EvCancNfgas, EvCancNfgasDescEvento
 from ..models.v1_0 import dfe_tipos_basicos_v1_00, nfgas_tipos_basico_v1_00
 from ..tools import schema_path
 
@@ -24,7 +28,7 @@ class TestNfgasSpec(TransactionCase):
         checked = 0
         for spec_module in (nfgas_tipos_basico_v1_00, dfe_tipos_basicos_v1_00):
             binding_module = import_module(
-                spec_module.__name__.replace(".models.", ".bindings.")
+                "nfelib.nfgas.bindings.v1_0." + spec_module.__name__.rsplit(".", 1)[1]
             )
             for spec_class in vars(spec_module).values():
                 binding_type = getattr(spec_class, "_binding_type", None)

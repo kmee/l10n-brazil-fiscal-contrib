@@ -10,9 +10,7 @@ class NfgasSpecMixin(models.AbstractModel):
     _nfgas10_odoo_module = (
         "odoo.addons.l10n_br_nfgas_spec.models.v1_0.nfgas_tipos_basico_v1_00"
     )
-    _nfgas10_binding_module = (
-        "odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.nfgas_tipos_basico_v1_00"
-    )
+    _nfgas10_binding_module = "nfelib.nfgas.bindings.v1_0.nfgas_tipos_basico_v1_00"
 
     brl_currency_id = fields.Many2one(
         comodel_name="res.currency",
