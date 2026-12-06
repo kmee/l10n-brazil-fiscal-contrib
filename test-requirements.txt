@@ -14,3 +14,11 @@ requests_pkcs12<1.23
 # the nfse10_ prefix upstream, together with the port of the contrib NFS-e
 # modules to the DPS stacked on the document by that same release.
 odoo-addon-l10n_br_nfse_nacional<18.0.2
+# Temporary: the DC-e, NFGas, NFAg and NF-e ABI schemas, bindings and clients
+# are in the nfelib master (akretion/nfelib#187 and #188) and in no PyPI
+# release yet (3.3.2 is the latest). The master also carries the NF-e PL_010g
+# and PL_010h layouts, which l10n_br_nfe only follows after
+# OCA/l10n-brazil#5952, so the CI uses a branch of the kmee fork with 3.3.2
+# plus the commits of the new documents. Replace by the plain release once
+# nfelib publishes one.
+nfelib @ git+https://github.com/kmee/nfelib@649f5460afc75359b3b6d993acf07af135c917b5

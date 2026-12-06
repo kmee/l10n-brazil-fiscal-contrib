@@ -10,9 +10,7 @@ class NfagSpecMixin(models.AbstractModel):
     _nfag10_odoo_module = (
         "odoo.addons.l10n_br_nfag_spec.models.v1_0.nfag_tipos_basico_v1_00"
     )
-    _nfag10_binding_module = (
-        "odoo.addons.l10n_br_nfag_spec.bindings.v1_0.nfag_tipos_basico_v1_00"
-    )
+    _nfag10_binding_module = "nfelib.nfag.bindings.v1_0.nfag_tipos_basico_v1_00"
 
     brl_currency_id = fields.Many2one(
         comodel_name="res.currency",

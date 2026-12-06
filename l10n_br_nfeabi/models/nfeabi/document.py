@@ -5,18 +5,8 @@ import random
 import re
 from pathlib import Path
 
-from odoo import _, api, fields
-from odoo.exceptions import UserError, ValidationError
-from odoo.modules.module import get_module_path
-from odoo.tools import float_compare, float_round
-
-from odoo.addons.l10n_br_fiscal.constants.fiscal import (
-    DOCUMENT_ISSUER_COMPANY,
-    EVENT_ENV_HML,
-    EVENT_ENV_PROD,
-    PROCESSADOR_OCA,
-)
-from odoo.addons.l10n_br_nfeabi_spec.bindings.v1_0 import (
+import nfelib
+from nfelib.nfeabi.bindings.v1_0 import (
     EvCancNfeAbi,
     EvCancNfeAbiDescEvento,
     EvDesfazimAlienac,
@@ -27,6 +17,17 @@ from odoo.addons.l10n_br_nfeabi_spec.bindings.v1_0 import (
     NfeAbi,
     Tevento,
     TinfNfeSupl,
+)
+
+from odoo import _, api, fields
+from odoo.exceptions import UserError, ValidationError
+from odoo.tools import float_compare, float_round
+
+from odoo.addons.l10n_br_fiscal.constants.fiscal import (
+    DOCUMENT_ISSUER_COMPANY,
+    EVENT_ENV_HML,
+    EVENT_ENV_PROD,
+    PROCESSADOR_OCA,
 )
 from odoo.addons.spec_driven_model.models import spec_models
 
@@ -57,8 +58,8 @@ from ...constants.nfeabi import (
 
 
 def nfeabi_schema(name):
-    """Path of a schema of the l10n_br_nfeabi_spec module."""
-    return str(Path(get_module_path("l10n_br_nfeabi_spec"), "schemas", "v1_0", name))
+    """Path of a NF-e ABI schema shipped with nfelib."""
+    return str(Path(nfelib.__file__).parent / "nfeabi" / "schemas" / "v1_0" / name)
 
 
 def filter_nfeabi(record):

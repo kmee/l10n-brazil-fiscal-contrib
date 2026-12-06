@@ -12,21 +12,20 @@ compressed method (dceAutorizacaoZip) is optional for the authorizer.
 import re
 
 from brazil_fiscal_client.fiscal_client import FiscalClient
-
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.cons_sit_dce_v1_00 import ConsSitDce
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.cons_stat_serv_dce_v1_00 import (
+from nfelib.dce.bindings.v1_0.cons_sit_dce_v1_00 import ConsSitDce
+from nfelib.dce.bindings.v1_0.cons_stat_serv_dce_v1_00 import (
     ConsStatServDce,
 )
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.dce_v1_00 import Dce
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.evento_dce_v1_00 import EventoDce
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.ret_cons_sit_dce_v1_00 import (
+from nfelib.dce.bindings.v1_0.dce_v1_00 import Dce
+from nfelib.dce.bindings.v1_0.evento_dce_v1_00 import EventoDce
+from nfelib.dce.bindings.v1_0.ret_cons_sit_dce_v1_00 import (
     RetConsSitDce,
 )
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.ret_cons_stat_serv_dce_v1_00 import (
+from nfelib.dce.bindings.v1_0.ret_cons_stat_serv_dce_v1_00 import (
     RetConsStatServDce,
 )
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.ret_dce_v1_00 import RetDce
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.ret_evento_dce_v1_00 import (
+from nfelib.dce.bindings.v1_0.ret_dce_v1_00 import RetDce
+from nfelib.dce.bindings.v1_0.ret_evento_dce_v1_00 import (
     RetEventoDce,
 )
 

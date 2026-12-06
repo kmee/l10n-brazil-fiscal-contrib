@@ -7,12 +7,11 @@ from datetime import datetime
 from unittest import mock
 
 from lxml import etree
+from nfelib.dce.bindings.v1_0.dce_v1_00 import Dce
 
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import mute_logger
-
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.dce_v1_00 import Dce
 
 from ..constants import DCE_DECLARATION_1, DCE_SCHEMAS
 from ..dce_client.client import DceClient

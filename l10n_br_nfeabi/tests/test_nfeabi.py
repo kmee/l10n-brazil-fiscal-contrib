@@ -6,12 +6,11 @@ from datetime import date, datetime
 
 from erpbrasil.assinatura import misc
 from lxml import etree
+from nfelib.nfeabi.bindings.v1_0 import Evento
 
 from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
-
-from odoo.addons.l10n_br_nfeabi_spec.bindings.v1_0 import Evento
 
 from ..constants.nfeabi import NFEABI_HOMOLOGATION_NAME
 from ..models.nfeabi.document import nfeabi_check_digit, nfeabi_schema

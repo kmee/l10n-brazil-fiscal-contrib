@@ -7,6 +7,20 @@ import re
 from importlib import import_module
 
 from erpbrasil.base.misc import punctuation_rm
+from nfelib.nfgas.bindings.v1_0.ev_canc_nfgas_v1_00 import (
+    EvCancNfgas,
+    EvCancNfgasDescEvento,
+)
+from nfelib.nfgas.bindings.v1_0.evento_nfgas_tipos_basico_v1_00 import (  # noqa: E501
+    Tevento,
+)
+from nfelib.nfgas.bindings.v1_0.evento_nfgas_v1_00 import (
+    EventoNfgas,
+)
+from nfelib.nfgas.bindings.v1_0.nfgas_tipos_basico_v1_00 import (
+    Tnfgas,
+)
+from nfelib.nfgas.bindings.v1_0.nfgas_v1_00 import Nfgas
 
 from odoo import _, api, fields
 from odoo.exceptions import UserError, ValidationError
@@ -21,20 +35,6 @@ from odoo.addons.l10n_br_fiscal.constants.fiscal import (
     SITUACAO_FISCAL_CANCELADO,
 )
 from odoo.addons.l10n_br_fiscal_edi.tools import tax_authority_date_to_utc
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.ev_canc_nfgas_v1_00 import (
-    EvCancNfgas,
-    EvCancNfgasDescEvento,
-)
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.evento_nfgas_tipos_basico_v1_00 import (  # noqa: E501
-    Tevento,
-)
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.evento_nfgas_v1_00 import (
-    EventoNfgas,
-)
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.nfgas_tipos_basico_v1_00 import (
-    Tnfgas,
-)
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.nfgas_v1_00 import Nfgas
 from odoo.addons.l10n_br_nfgas_spec.tools import schema_path
 from odoo.addons.spec_driven_model.models import spec_models
 

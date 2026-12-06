@@ -3,7 +3,7 @@
 
 import os
 
-from odoo.addons import l10n_br_dce_spec
+import nfelib
 
 MODELO_FISCAL_DCE = "99"
 
@@ -55,9 +55,7 @@ DCE_DECLARATION_2 = (
     "reclusão de 2 (dois) e 5 (cinco) anos, e multa (Lei 8.137/90, Art 1ª, V)"
 )
 
-_SCHEMAS_DIR = os.path.join(
-    os.path.dirname(l10n_br_dce_spec.__file__), "schemas", "v1_0"
-)
+_SCHEMAS_DIR = os.path.join(os.path.dirname(nfelib.__file__), "dce", "schemas", "v1_0")
 
 DCE_SCHEMAS = {
     "dce": os.path.join(_SCHEMAS_DIR, "dce_v1.00.xsd"),

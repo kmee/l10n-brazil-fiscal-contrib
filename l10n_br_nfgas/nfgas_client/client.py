@@ -13,27 +13,26 @@ import gzip
 import re
 
 from brazil_fiscal_client.fiscal_client import FiscalClient
-
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.cons_sit_nfgas_v1_00 import (
+from nfelib.nfgas.bindings.v1_0.cons_sit_nfgas_v1_00 import (
     ConsSitNfgas,
 )
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.cons_stat_serv_nfgas_v1_00 import (
+from nfelib.nfgas.bindings.v1_0.cons_stat_serv_nfgas_v1_00 import (
     ConsStatServNfgas,
 )
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.evento_nfgas_v1_00 import (
+from nfelib.nfgas.bindings.v1_0.evento_nfgas_v1_00 import (
     EventoNfgas,
 )
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.ret_cons_sit_nfgas_v1_00 import (
+from nfelib.nfgas.bindings.v1_0.ret_cons_sit_nfgas_v1_00 import (
     RetConsSitNfgas,
 )
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.ret_cons_stat_serv_nfgas_v1_00 import (  # noqa: E501
+from nfelib.nfgas.bindings.v1_0.ret_cons_stat_serv_nfgas_v1_00 import (  # noqa: E501
     RetConsStatServNfgas,
 )
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.ret_evento_nfgas_v1_00 import (
+from nfelib.nfgas.bindings.v1_0.ret_evento_nfgas_v1_00 import (
     RetEventoNfgas,
 )
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.ret_nfgas_v1_00 import RetNfgas
-from odoo.addons.l10n_br_nfgas_spec.bindings.v1_0.tipos_geral_nfgas_v1_00 import (
+from nfelib.nfgas.bindings.v1_0.ret_nfgas_v1_00 import RetNfgas
+from nfelib.nfgas.bindings.v1_0.tipos_geral_nfgas_v1_00 import (
     Tamb,
 )
 

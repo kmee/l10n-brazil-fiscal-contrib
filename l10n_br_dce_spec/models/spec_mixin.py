@@ -11,9 +11,7 @@ class DceSpecMixin(models.AbstractModel):
     _dce10_odoo_module = (
         "odoo.addons.l10n_br_dce_spec.models.v1_0.dce_tipos_basico_v1_00"
     )
-    _dce10_binding_module = (
-        "odoo.addons.l10n_br_dce_spec.bindings.v1_0.dce_tipos_basico_v1_00"
-    )
+    _dce10_binding_module = "nfelib.dce.bindings.v1_0.dce_tipos_basico_v1_00"
 
     brl_currency_id = fields.Many2one(
         comodel_name="res.currency",

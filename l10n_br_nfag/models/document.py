@@ -7,6 +7,15 @@ import re
 from unicodedata import normalize
 
 from erpbrasil.base.misc import punctuation_rm
+from nfelib.nfag.bindings.v1_0 import (
+    EvCancNfag,
+    EvCancNfagDescEvento,
+    EventoNfag,
+    Nfag,
+    Tamb,
+    TcorgaoIbge,
+    Tnfag,
+)
 
 from odoo import _, api, fields
 from odoo.exceptions import UserError, ValidationError
@@ -21,15 +30,6 @@ from odoo.addons.l10n_br_fiscal.constants.fiscal import (
     SITUACAO_FISCAL_CANCELADO,
 )
 from odoo.addons.l10n_br_fiscal_edi.tools import tax_authority_date_to_utc
-from odoo.addons.l10n_br_nfag_spec.bindings.v1_0 import (
-    EvCancNfag,
-    EvCancNfagDescEvento,
-    EventoNfag,
-    Nfag,
-    Tamb,
-    TcorgaoIbge,
-    Tnfag,
-)
 from odoo.addons.spec_driven_model.models import spec_models
 
 from ..constants.nfag import (

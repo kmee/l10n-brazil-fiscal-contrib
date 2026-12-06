@@ -5,9 +5,9 @@ import dataclasses
 import sys
 import typing
 
-from odoo.tests import TransactionCase
+from nfelib.dce.bindings.v1_0 import dce_tipos_basico_v1_00 as bindings
 
-from ..bindings.v1_0 import dce_tipos_basico_v1_00 as bindings
+from odoo.tests import TransactionCase
 
 # xmldsig signature, and the xCampo attribute of the obs* groups, which has no
 # type in the xsd (anySimpleType) and is not mapped by xsdata-odoo

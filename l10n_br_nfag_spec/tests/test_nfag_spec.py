@@ -3,11 +3,11 @@
 
 from importlib import import_module
 
+from nfelib.nfag.bindings.v1_0.nfag_v1_00 import Nfag
+
 from odoo import fields
 from odoo.tests import TransactionCase, tagged
-from odoo.tools.misc import file_path
 
-from ..bindings.v1_0.nfag_v1_00 import Nfag
 from ..models.v1_0 import dfe_tipos_basicos_v1_00, nfag_tipos_basico_v1_00
 
 # xs:gYearMonth has no Odoo field type (xsdata-odoo skips it)
@@ -24,7 +24,7 @@ class TestNfagSpec(TransactionCase):
         checked = 0
         for spec_module in (nfag_tipos_basico_v1_00, dfe_tipos_basicos_v1_00):
             binding_module = import_module(
-                spec_module.__name__.replace(".models.", ".bindings.")
+                "nfelib.nfag.bindings.v1_0." + spec_module.__name__.rsplit(".", 1)[1]
             )
             for spec_class in vars(spec_module).values():
                 binding_type = getattr(spec_class, "_binding_type", None)
@@ -62,9 +62,8 @@ class TestNfagSpec(TransactionCase):
         )
 
     def test_schema_validation(self):
-        """The bundled schemas load and reject an empty NFAg."""
-        schema = file_path("l10n_br_nfag_spec/schemas/v1_0/nfag_v1.00.xsd")
+        """The schemas of nfelib load and reject an empty NFAg."""
         errors = Nfag.schema_validation(
-            '<NFAg xmlns="http://www.portalfiscal.inf.br/nfag"/>', schema
+            '<NFAg xmlns="http://www.portalfiscal.inf.br/nfag"/>'
         )
         self.assertTrue(errors)

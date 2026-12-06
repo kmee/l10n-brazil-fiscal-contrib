@@ -9,7 +9,7 @@ class NfeAbiSpecMixin(models.AbstractModel):
     _name = "spec.mixin.nfeabi"
     _nfeabi10_odoo_module = "odoo.addons.l10n_br_nfeabi_spec.models.v1_0.nfe_abi_v1_00"
     # the package exports the classes of every schema file of the layout
-    _nfeabi10_binding_module = "odoo.addons.l10n_br_nfeabi_spec.bindings.v1_0"
+    _nfeabi10_binding_module = "nfelib.nfeabi.bindings.v1_0"
 
     brl_currency_id = fields.Many2one(
         comodel_name="res.currency",
