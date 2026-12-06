@@ -121,8 +121,10 @@ class TestNFeMed(NFeRastroCommon):
             f"<indTot>1</indTot>{med}</prod>",
             1,
         )
-        document = self.env["l10n_br_fiscal.document"].import_binding_nfe(
-            TnfeProc.from_xml(xml), edoc_type="in", dry_run=False
+        document = (
+            self.env["l10n_br_fiscal.document"]
+            .with_context(allow_product_creation=True)
+            .import_binding_nfe(TnfeProc.from_xml(xml), edoc_type="in", dry_run=False)
         )
         line = document.fiscal_line_ids.filtered(lambda ln: ln.nfe40_cProd == "1208")
         self.assertEqual(
