@@ -44,8 +44,10 @@ class TestNFeImportRastro(TransactionCase):
         )
         self.assertIn("<nLote>L1</nLote>", xml)
         binding = TnfeProc.from_xml(xml)
-        document = self.env["l10n_br_fiscal.document"].import_binding_nfe(
-            binding, edoc_type="in", dry_run=False
+        document = (
+            self.env["l10n_br_fiscal.document"]
+            .with_context(allow_product_creation=True)
+            .import_binding_nfe(binding, edoc_type="in", dry_run=False)
         )
         line = document.fiscal_line_ids.filtered(lambda ln: ln.nfe40_cProd == "1208")
         self.assertEqual(len(line), 1)
