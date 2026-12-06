@@ -5,23 +5,24 @@ import base64
 import random
 import re
 
-from odoo import _, api, fields
-from odoo.exceptions import UserError, ValidationError
-
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.dce_tipos_basico_v1_00 import (
+from nfelib.dce.bindings.v1_0.dce_tipos_basico_v1_00 import (
     Tdce,
     TendeDest,
     TendeEmi,
 )
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.dce_v1_00 import Dce
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.ev_canc_dce_v1_00 import (
+from nfelib.dce.bindings.v1_0.dce_v1_00 import Dce
+from nfelib.dce.bindings.v1_0.ev_canc_dce_v1_00 import (
     EvCancDce,
     EvCancDceDescEvento,
 )
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.evento_dce_tipos_basico_v1_00 import (
+from nfelib.dce.bindings.v1_0.evento_dce_tipos_basico_v1_00 import (
     Tevento,
 )
-from odoo.addons.l10n_br_dce_spec.bindings.v1_0.evento_dce_v1_00 import EventoDce
+from nfelib.dce.bindings.v1_0.evento_dce_v1_00 import EventoDce
+
+from odoo import _, api, fields
+from odoo.exceptions import UserError, ValidationError
+
 from odoo.addons.l10n_br_fiscal.constants.fiscal import (
     DOCUMENT_ISSUER_COMPANY,
     EVENT_ENV_HML,
