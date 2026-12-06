@@ -432,16 +432,18 @@ caracteres (Visão Geral, itens 5.4 e 5.5).</li>
 </div>
 <div class="section" id="transmissao">
 <h1>Transmissão</h1>
-<p>O cliente <tt class="docutils literal">dce_client</tt>, sobre o <tt class="docutils literal">brazil_fiscal_client</tt>, segue o
-padrão dos clientes de CT-e e MDF-e da <tt class="docutils literal">nfelib</tt> e o MOC (Visão Geral,
-itens 4.2.2 e 5): SOAP 1.2, requisição em <tt class="docutils literal">dceDadosMsg</tt>, sem cabeçalho
-SOAP, serviços síncronos. A DC-e vai sem compactação (o método
-<tt class="docutils literal">dceAutorizacaoZip</tt> é opcional para o autorizador). Os endereços são
-os do Portal DC-e (<a class="reference external" href="https://dfe-portal.svrs.rs.gov.br/DCE/Servicos">https://dfe-portal.svrs.rs.gov.br/DCE/Servicos</a>): um
-ambiente nacional, mantido pela SEFAZ do Paraná, para todas as UF. O
-WSDL só é servido com certificado de cliente; o elemento de resposta
-segue o nome da operação do WSDL (<tt class="docutils literal">dceAutorizacaoResult</tt>, por exemplo)
-e o cliente aceita também <tt class="docutils literal">dceResultMsg</tt>.</p>
+<p>A transmissão usa o cliente da DC-e da <tt class="docutils literal">nfelib</tt>
+(<tt class="docutils literal">nfelib.dce.client.v1_0</tt>), sobre o <tt class="docutils literal">brazil_fiscal_client</tt>. O
+<tt class="docutils literal">dce_client</tt> do módulo só acrescenta o envio do XML que o documento já
+assinou e validou. O cliente segue o MOC (Visão Geral, itens 4.2.2 e 5):
+SOAP 1.2, requisição em <tt class="docutils literal">dceDadosMsg</tt>, sem cabeçalho SOAP, serviços
+síncronos. A DC-e vai sem compactação (o método <tt class="docutils literal">dceAutorizacaoZip</tt> é
+opcional para o autorizador). Os endereços são os do Portal DC-e
+(<a class="reference external" href="https://dfe-portal.svrs.rs.gov.br/DCE/Servicos">https://dfe-portal.svrs.rs.gov.br/DCE/Servicos</a>): um ambiente nacional,
+mantido pela SEFAZ do Paraná, para todas as UF. O WSDL só é servido com
+certificado de cliente; o elemento de resposta segue o nome da operação
+do WSDL (<tt class="docutils literal">dceAutorizacaoResult</tt>, por exemplo) e o cliente aceita
+também <tt class="docutils literal">dceResultMsg</tt>.</p>
 <div class="admonition important">
 <p class="first admonition-title">Important</p>
 <p class="last">This is an alpha version, the data model and design can change at any time without warning.
@@ -492,9 +494,6 @@ cancelamento.</li>
 <div class="section" id="transmissao-1">
 <h1>Transmissão</h1>
 <ul class="simple">
-<li>Levar o cliente de webservice da DC-e (<tt class="docutils literal">dce_client</tt>) para a
-<tt class="docutils literal">nfelib</tt>, em <tt class="docutils literal">nfelib/dce/client/v1_0</tt>, junto com os bindings que
-hoje estão no <tt class="docutils literal">l10n_br_dce_spec</tt>.</li>
 <li>Testar em homologação com certificado real: o cliente foi testado só
 contra respostas simuladas. Conferir no WSDL servido com certificado o
 nome do elemento de resposta de cada serviço e se o <tt class="docutils literal">infSolicDCe</tt>

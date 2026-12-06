@@ -53,8 +53,7 @@ from ...constants import (
     DCE_VERSION,
     MODELO_FISCAL_DCE,
 )
-from ...dce_client.client import DceClient
-from ...dce_client.servers import Endpoint, get_location
+from ...dce_client.client import DceClient, qrcode_url
 
 
 def filter_dce(record):
@@ -372,7 +371,7 @@ class DCe(spec_models.StackedModel):
             raise UserError(
                 _("The QR Code of a DC-e issued in contingency is not supported yet.")
             )
-        url = get_location(self.dce_environment, Endpoint.QRCODE)
+        url = qrcode_url(self.dce_environment)
         return f"{url}?chDCe={self.document_key}&tpAmb={self.dce_environment}"
 
     def _serialize(self, edocs):
@@ -386,7 +385,7 @@ class DCe(spec_models.StackedModel):
                     infSolicDCe=Tdce.InfSolicDce(xSolic=""),
                     infDCeSupl=Tdce.InfDceSupl(
                         qrCodDCe=record._get_dce_qrcode(),
-                        urlChave=get_location(record.dce_environment, Endpoint.QRCODE),
+                        urlChave=qrcode_url(record.dce_environment),
                     ),
                 )
             )
@@ -449,7 +448,7 @@ class DCe(spec_models.StackedModel):
             signed_xml = base64.b64decode(
                 record.authorization_event_id.file_request_id.datas
             ).decode("utf-8")
-            response = record._get_dce_client().envia_dce(signed_xml)
+            response = record._get_dce_client().envia_xml_documento(signed_xml)
             record._dce_process_response(response, signed_xml)
         return result
 
@@ -542,7 +541,7 @@ class DCe(spec_models.StackedModel):
             sequence="1",
             justification=justification,
         )
-        response = self._get_dce_client().envia_evento(signed_xml).infEvento
+        response = self._get_dce_client().envia_xml_evento(signed_xml).infEvento
         event.write({"status_code": response.cStat, "response": response.xMotivo})
         if response.cStat in DCE_EVENT_REGISTERED:
             event.set_done(
