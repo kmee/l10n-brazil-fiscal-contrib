@@ -5,10 +5,8 @@
   seguido do serviço) e os métodos (`NFAgRecepcao`, `NFAgRecepcaoEvento`,
   `NFAgConsultaNF` e `NFAgStatusServicoNF`) seguem o MOC NFAg 1.00l, Visão
   Geral. Conferir com o WSDL na primeira transmissão em homologação.
-- Levar o cliente (`nfag_client`) para a `nfelib`, ao lado dos clientes de CT-e
-  e MDF-e, junto com os bindings que hoje estão no `l10n_br_nfag_spec`.
 - Consulta da situação e do status do serviço pela tela (o cliente já tem
-  `consulta_nfag` e `status_servico`), regra de prazo do cancelamento (120
+  `consulta_documento` e `status_servico`), regra de prazo do cancelamento (120
   horas do mês anterior, regra L11) e o evento de liberação de prazo.
 
 ## Leiaute

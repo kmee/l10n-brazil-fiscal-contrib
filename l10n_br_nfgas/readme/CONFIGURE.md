@@ -7,4 +7,4 @@ uma série para o tipo de documento 76 (Nota Fiscal Eletrônica do Gás - NFGas)
 
 A SVRS é o único autorizador publicado na página de serviços do Portal NFGas
 (`https://dfe-portal.svrs.rs.gov.br/NFGAS/Servicos`); os endereços de
-homologação e produção ficam em `nfgas_client/servers.py`.
+homologação e produção vêm da `nfelib` (`nfelib/nfgas/client/v1_0/servers.py`).

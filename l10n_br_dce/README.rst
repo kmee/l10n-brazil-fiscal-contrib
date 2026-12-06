@@ -89,16 +89,18 @@ v1.30:
 Transmissão
 -----------
 
-O cliente ``dce_client``, sobre o ``brazil_fiscal_client``, segue o
-padrão dos clientes de CT-e e MDF-e da ``nfelib`` e o MOC (Visão Geral,
-itens 4.2.2 e 5): SOAP 1.2, requisição em ``dceDadosMsg``, sem cabeçalho
-SOAP, serviços síncronos. A DC-e vai sem compactação (o método
-``dceAutorizacaoZip`` é opcional para o autorizador). Os endereços são
-os do Portal DC-e (https://dfe-portal.svrs.rs.gov.br/DCE/Servicos): um
-ambiente nacional, mantido pela SEFAZ do Paraná, para todas as UF. O
-WSDL só é servido com certificado de cliente; o elemento de resposta
-segue o nome da operação do WSDL (``dceAutorizacaoResult``, por exemplo)
-e o cliente aceita também ``dceResultMsg``.
+A transmissão usa o cliente da DC-e da ``nfelib``
+(``nfelib.dce.client.v1_0``), sobre o ``brazil_fiscal_client``. O
+``dce_client`` do módulo só acrescenta o envio do XML que o documento já
+assinou e validou. O cliente segue o MOC (Visão Geral, itens 4.2.2 e 5):
+SOAP 1.2, requisição em ``dceDadosMsg``, sem cabeçalho SOAP, serviços
+síncronos. A DC-e vai sem compactação (o método ``dceAutorizacaoZip`` é
+opcional para o autorizador). Os endereços são os do Portal DC-e
+(https://dfe-portal.svrs.rs.gov.br/DCE/Servicos): um ambiente nacional,
+mantido pela SEFAZ do Paraná, para todas as UF. O WSDL só é servido com
+certificado de cliente; o elemento de resposta segue o nome da operação
+do WSDL (``dceAutorizacaoResult``, por exemplo) e o cliente aceita
+também ``dceResultMsg``.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -143,9 +145,6 @@ Known issues / Roadmap
 Transmissão
 -----------
 
-- Levar o cliente de webservice da DC-e (``dce_client``) para a
-  ``nfelib``, em ``nfelib/dce/client/v1_0``, junto com os bindings que
-  hoje estão no ``l10n_br_dce_spec``.
 - Testar em homologação com certificado real: o cliente foi testado só
   contra respostas simuladas. Conferir no WSDL servido com certificado o
   nome do elemento de resposta de cada serviço e se o ``infSolicDCe``

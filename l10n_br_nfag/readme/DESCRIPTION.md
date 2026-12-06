@@ -32,7 +32,8 @@ O módulo parte do documento fiscal do `l10n_br_fiscal` com o tipo de documento
   serviço síncrono `NFAgRecepcao`, trata o protocolo e guarda o `nfagProc`;
 - monta, assina, valida e transmite o evento de cancelamento (110111).
 
-O cliente de webservice (`nfag_client`) segue o do `l10n_br_bpe`, sobre o
-`brazil_fiscal_client`: SOAP 1.2, mensagem em `nfagDadosMsg`, retorno em
-`nfagResultMsg` e só a recepção compactada em gzip e base64 (MOC NFAg 1.00l,
-Visão Geral, item 3).
+A transmissão usa o cliente da NFAg da `nfelib` (`nfelib.nfag.client.v1_0`),
+sobre o `brazil_fiscal_client`; o `nfag_client` do módulo só acrescenta o envio
+do XML que o documento já assinou e validou. O protocolo é SOAP 1.2, mensagem
+em `nfagDadosMsg`, retorno em `nfagResultMsg` e só a recepção compactada em gzip
+e base64 (MOC NFAg 1.00l, Visão Geral, item 3).

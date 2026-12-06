@@ -32,5 +32,6 @@ suas linhas (empilhamento do `spec_driven_model`, no mesmo desenho do
   com o XML compactado em gzip e base64) e guarda o `nfgasProc` com o protocolo;
 - monta, assina, valida e transmite o evento de cancelamento (110111).
 
-A transmissão usa um cliente próprio (`nfgas_client`) sobre o
-`brazil_fiscal_client`, no mesmo molde do cliente do `l10n_br_bpe`.
+A transmissão usa o cliente da NFGas da `nfelib` (`nfelib.nfgas.client.v1_0`),
+sobre o `brazil_fiscal_client`. O `nfgas_client` do módulo só acrescenta o envio
+do XML que o documento já assinou e validou.

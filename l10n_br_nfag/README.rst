@@ -61,8 +61,10 @@ nele os modelos do ``l10n_br_nfag_spec`` (empilhamento do
   ``nfagProc``;
 - monta, assina, valida e transmite o evento de cancelamento (110111).
 
-O cliente de webservice (``nfag_client``) segue o do ``l10n_br_bpe``,
-sobre o ``brazil_fiscal_client``: SOAP 1.2, mensagem em
+A transmissão usa o cliente da NFAg da ``nfelib``
+(``nfelib.nfag.client.v1_0``), sobre o ``brazil_fiscal_client``; o
+``nfag_client`` do módulo só acrescenta o envio do XML que o documento
+já assinou e validou. O protocolo é SOAP 1.2, mensagem em
 ``nfagDadosMsg``, retorno em ``nfagResultMsg`` e só a recepção
 compactada em gzip e base64 (MOC NFAg 1.00l, Visão Geral, item 3).
 
@@ -131,11 +133,8 @@ Transmissão
   ``NFAgConsultaNF`` e ``NFAgStatusServicoNF``) seguem o MOC NFAg 1.00l,
   Visão Geral. Conferir com o WSDL na primeira transmissão em
   homologação.
-- Levar o cliente (``nfag_client``) para a ``nfelib``, ao lado dos
-  clientes de CT-e e MDF-e, junto com os bindings que hoje estão no
-  ``l10n_br_nfag_spec``.
 - Consulta da situação e do status do serviço pela tela (o cliente já
-  tem ``consulta_nfag`` e ``status_servico``), regra de prazo do
+  tem ``consulta_documento`` e ``status_servico``), regra de prazo do
   cancelamento (120 horas do mês anterior, regra L11) e o evento de
   liberação de prazo.
 

@@ -15,8 +15,6 @@
   `NFGasRecepcao`, `NFGasRecepcaoEvento`, `NFGasConsultaNF` e
   `NFGasStatusServicoNF`). A transmissão só foi testada contra um autorizador
   simulado.
-- Levar o `nfgas_client` para a `nfelib` (`nfelib/nfgas/client`), junto com os
-  bindings do `l10n_br_nfgas_spec`.
 - Prazo do cancelamento (regra L11, autorização até 120 horas do mês anterior)
   e o evento de liberação de prazo do fisco (240170).
 - Contingência off-line (`tpEmis` 2): `dhCont`, `xJust` e o parâmetro `sign`

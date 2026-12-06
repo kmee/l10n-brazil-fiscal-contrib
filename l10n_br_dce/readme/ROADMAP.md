@@ -1,8 +1,5 @@
 ## Transmissão
 
-- Levar o cliente de webservice da DC-e (`dce_client`) para a `nfelib`, em
-  `nfelib/dce/client/v1_0`, junto com os bindings que hoje estão no
-  `l10n_br_dce_spec`.
 - Testar em homologação com certificado real: o cliente foi testado só contra
   respostas simuladas. Conferir no WSDL servido com certificado o nome do
   elemento de resposta de cada serviço e se o `infSolicDCe` vazio (o esquema

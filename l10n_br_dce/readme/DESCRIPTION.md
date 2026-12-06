@@ -58,8 +58,10 @@ v1.30:
 
 ## Transmissão
 
-O cliente `dce_client`, sobre o `brazil_fiscal_client`, segue o padrão dos
-clientes de CT-e e MDF-e da `nfelib` e o MOC (Visão Geral, itens 4.2.2 e 5):
+A transmissão usa o cliente da DC-e da `nfelib` (`nfelib.dce.client.v1_0`),
+sobre o `brazil_fiscal_client`. O `dce_client` do módulo só acrescenta o envio
+do XML que o documento já assinou e validou. O cliente segue o MOC (Visão
+Geral, itens 4.2.2 e 5):
 SOAP 1.2, requisição em `dceDadosMsg`, sem cabeçalho SOAP, serviços síncronos.
 A DC-e vai sem compactação (o método `dceAutorizacaoZip` é opcional para o
 autorizador). Os endereços são os do Portal DC-e

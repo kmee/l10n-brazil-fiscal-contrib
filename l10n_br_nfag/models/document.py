@@ -534,7 +534,7 @@ class NFAg(spec_models.StackedModel):
             signed_xml = base64.b64decode(
                 record.authorization_event_id.file_request_id.datas
             ).decode("utf-8")
-            response = record._get_nfag_client().envia_nfag(signed_xml)
+            response = record._get_nfag_client().envia_xml_documento(signed_xml)
             record._nfag_process_response(response, signed_xml)
         return result
 
@@ -626,7 +626,7 @@ class NFAg(spec_models.StackedModel):
                 justification=justificative,
             )
             record.cancel_event_id = event
-            response = record._get_nfag_client().envia_evento(signed_xml).infEvento
+            response = record._get_nfag_client().envia_xml_evento(signed_xml).infEvento
             event.write({"status_code": response.cStat, "response": response.xMotivo})
             if response.cStat not in NFAG_EVENT_REGISTERED:
                 # a refusal is reported, not raised, so the event is kept

@@ -408,8 +408,10 @@ pelo serviço síncrono <tt class="docutils literal">NFAgRecepcao</tt>, trata o 
 <tt class="docutils literal">nfagProc</tt>;</li>
 <li>monta, assina, valida e transmite o evento de cancelamento (110111).</li>
 </ul>
-<p>O cliente de webservice (<tt class="docutils literal">nfag_client</tt>) segue o do <tt class="docutils literal">l10n_br_bpe</tt>,
-sobre o <tt class="docutils literal">brazil_fiscal_client</tt>: SOAP 1.2, mensagem em
+<p>A transmissão usa o cliente da NFAg da <tt class="docutils literal">nfelib</tt>
+(<tt class="docutils literal">nfelib.nfag.client.v1_0</tt>), sobre o <tt class="docutils literal">brazil_fiscal_client</tt>; o
+<tt class="docutils literal">nfag_client</tt> do módulo só acrescenta o envio do XML que o documento
+já assinou e validou. O protocolo é SOAP 1.2, mensagem em
 <tt class="docutils literal">nfagDadosMsg</tt>, retorno em <tt class="docutils literal">nfagResultMsg</tt> e só a recepção
 compactada em gzip e base64 (MOC NFAg 1.00l, Visão Geral, item 3).</p>
 <div class="admonition important">
@@ -491,11 +493,8 @@ os métodos (<tt class="docutils literal">NFAgRecepcao</tt>, <tt class="docutils
 <tt class="docutils literal">NFAgConsultaNF</tt> e <tt class="docutils literal">NFAgStatusServicoNF</tt>) seguem o MOC NFAg 1.00l,
 Visão Geral. Conferir com o WSDL na primeira transmissão em
 homologação.</li>
-<li>Levar o cliente (<tt class="docutils literal">nfag_client</tt>) para a <tt class="docutils literal">nfelib</tt>, ao lado dos
-clientes de CT-e e MDF-e, junto com os bindings que hoje estão no
-<tt class="docutils literal">l10n_br_nfag_spec</tt>.</li>
 <li>Consulta da situação e do status do serviço pela tela (o cliente já
-tem <tt class="docutils literal">consulta_nfag</tt> e <tt class="docutils literal">status_servico</tt>), regra de prazo do
+tem <tt class="docutils literal">consulta_documento</tt> e <tt class="docutils literal">status_servico</tt>), regra de prazo do
 cancelamento (120 horas do mês anterior, regra L11) e o evento de
 liberação de prazo.</li>
 </ul>

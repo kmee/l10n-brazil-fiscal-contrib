@@ -51,8 +51,7 @@ from ..constants import (
     NFGAS_MEASURED_ORIGINS,
     NFGAS_VERSION,
 )
-from ..nfgas_client.client import NfgasClient
-from ..nfgas_client.servers import Endpoint, get_location
+from ..nfgas_client.client import NfgasClient, qrcode_url
 
 XML_DECLARATION = re.compile(r"^\s*<\?xml[^>]*\?>")
 
@@ -322,7 +321,7 @@ class NFGas(spec_models.StackedModel):
     def _nfgas_qrcode(self):
         """MOC NFGas 1.00g, Visão Geral, item 9 (normal emission)."""
         self.ensure_one()
-        url = get_location(self.nfgas_environment, Endpoint.QRCODE)
+        url = qrcode_url(self.nfgas_environment)
         return f"{url}?chNFGas={self.document_key}&tpAmb={self.nfgas_environment}"
 
     def _serialize(self, edocs):
@@ -515,7 +514,7 @@ class NFGas(spec_models.StackedModel):
             signed_xml = base64.b64decode(
                 record.authorization_event_id.file_request_id.datas
             ).decode("utf-8")
-            response = record._get_nfgas_client().envia_nfgas(signed_xml)
+            response = record._get_nfgas_client().envia_xml_documento(signed_xml)
             record._nfgas_process_response(response, signed_xml)
         return result
 
@@ -609,7 +608,7 @@ class NFGas(spec_models.StackedModel):
                 justification=justificative,
             )
             record.cancel_event_id = event
-            response = record._get_nfgas_client().envia_evento(signed_xml).infEvento
+            response = record._get_nfgas_client().envia_xml_evento(signed_xml).infEvento
             event.write({"status_code": response.cStat, "response": response.xMotivo})
             if response.cStat not in NFGAS_EVENT_REGISTERED:
                 # a refusal keeps the document authorized and the event recorded
