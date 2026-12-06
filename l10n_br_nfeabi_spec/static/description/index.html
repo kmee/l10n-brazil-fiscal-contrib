@@ -370,23 +370,22 @@ ul.auto-toc {
 !! source digest: sha256:d819b2d4b35fcddc119a794daf458b0c358275c9cd1bd2ab110e30099fd361bc
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Alpha" src="https://img.shields.io/badge/maturity-Alpha-red.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/licence-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/kmee/l10n-brazil-fiscal-contrib/tree/18.0/l10n_br_nfeabi_spec"><img alt="kmee/l10n-brazil-fiscal-contrib" src="https://img.shields.io/badge/github-kmee%2Fl10n--brazil--fiscal--contrib-lightgray.png?logo=github" /></a></p>
-<p>Bindings Python e modelos abstratos da Nota Fiscal Eletrônica de
-Alienação de Bens Imóveis (<tt class="docutils literal"><span class="pre">NF-e</span> ABI</tt>, <tt class="docutils literal">modelo 77</tt>), gerados a
-partir dos esquemas XSD oficiais.</p>
+<p>Modelos abstratos da Nota Fiscal Eletrônica de Alienação de Bens Imóveis
+(<tt class="docutils literal"><span class="pre">NF-e</span> ABI</tt>, <tt class="docutils literal">modelo 77</tt>), gerados a partir dos esquemas XSD
+oficiais.</p>
 <p>O módulo não emite a NF-e ABI: é a base do <tt class="docutils literal">l10n_br_nfeabi</tt>, que
 injeta estes mixins no documento fiscal (<tt class="docutils literal">l10n_br_fiscal.document</tt>),
 no mesmo desenho dos módulos <tt class="docutils literal">l10n_br_nfe_spec</tt>, <tt class="docutils literal">l10n_br_cte_spec</tt>
 e <tt class="docutils literal">l10n_br_mdfe_spec</tt> da OCA e do <tt class="docutils literal">l10n_br_nf3e_spec</tt> deste
 repositório.</p>
-<p>O <tt class="docutils literal">nfelib</tt> 3.3.0 não tem a NF-e ABI. Por isso os bindings (classes
-<tt class="docutils literal">dataclass</tt> do xsdata) ficam neste módulo, no pacote
-<tt class="docutils literal">bindings/v1_0</tt>, e os esquemas usados para gerar e validar o XML ficam
-em <tt class="docutils literal">schemas/v1_0</tt>, até a NF-e ABI entrar no <tt class="docutils literal">nfelib</tt>.</p>
+<p>Os esquemas e os bindings Python (classes <tt class="docutils literal">dataclass</tt> do xsdata) vêm
+da biblioteca <a class="reference external" href="https://github.com/akretion/nfelib">nfelib</a>, no pacote
+<tt class="docutils literal">nfelib.nfeabi.bindings.v1_0</tt>. O módulo não guarda mais cópia deles.</p>
 <div class="section" id="esquemas">
 <h1>Esquemas</h1>
-<p>São usados os esquemas do pacote
-<tt class="docutils literal">PL_NFeABI_1.00_NT2026.001_v1.06.zip</tt>, o “Pacote de Schemas NFeABI
-1.00 [versão 1.06]” publicado pela SVRS em 18/11/2026:</p>
+<p>Os esquemas vêm da <tt class="docutils literal">nfelib</tt> (<tt class="docutils literal">nfelib/nfeabi/schemas/v1_0</tt>). O pacote
+em uso é o <tt class="docutils literal">PL_NFeABI_1.00_NT2026.001_v1.06.zip</tt>, o “Pacote de Schemas
+NFeABI 1.00 [versão 1.06]” publicado pela SVRS em 18/11/2026:</p>
 <ul class="simple">
 <li>página: <a class="reference external" href="https://dfe-portal.svrs.rs.gov.br/Nfabi/Documentos">https://dfe-portal.svrs.rs.gov.br/Nfabi/Documentos</a></li>
 <li>arquivo:
@@ -428,29 +427,6 @@ e a lista fechada de <tt class="docutils literal">tpEvento</tt>.</li>
 pacotes devem ser comparados de novo; se diferirem, o módulo é regerado
 com o que estiver em produção.</p>
 </div>
-<div class="section" id="geracao-dos-bindings">
-<h1>Geração dos bindings</h1>
-<p>Com o <tt class="docutils literal">generate_bindings.py</tt> do
-<a class="reference external" href="https://github.com/akretion/nfelib">nfelib</a> (commit <tt class="docutils literal">d1b0fbe</tt>), o
-xsdata 25.7 e os esquemas do pacote acima copiados em
-<tt class="docutils literal">nfelib/nfeabi/schemas/v1_0</tt> (só os <tt class="docutils literal">.xsd</tt>):</p>
-<ul class="simple">
-<li>no <tt class="docutils literal">.xsdata.xml</tt> do nfelib foram acrescentadas as extensões
-<tt class="docutils literal">nfelib.CommonMixin</tt> das classes <tt class="docutils literal">TnfeAbi</tt>, <tt class="docutils literal">TprotNfeAbi</tt>,
-<tt class="docutils literal">NfeabiProc</tt>, <tt class="docutils literal">EvCancNfeAbi</tt> e <tt class="docutils literal">EvDesfazimAlienac</tt> (as mesmas da
-NF3e e da NFCom), e <tt class="docutils literal">RelativeImports</tt> passou a <tt class="docutils literal">true</tt>, para o
-pacote funcionar dentro do módulo;</li>
-<li>no <tt class="docutils literal">SCHEMAS</tt> do script foi incluída a entrada <tt class="docutils literal">nfeabi</tt>, com o
-pacote <tt class="docutils literal">odoo.addons.l10n_br_nfeabi_spec.bindings.v1_0</tt>.</li>
-</ul>
-<pre class="code bash literal-block">
-python<span class="w"> </span>generate_bindings.py<span class="w"> </span>nfeabi
-</pre>
-<p>O resultado é o pacote <tt class="docutils literal">bindings</tt> deste módulo, sem alteração à mão.
-Com os imports relativos, o mesmo pacote pode ser copiado para
-<tt class="docutils literal">nfelib/nfeabi/bindings/v1_0</tt>. O arquivo <tt class="docutils literal"><span class="pre">bindings/.ruff.toml</span></tt> só
-deixa os padrões longos do esquema, no código gerado, numa linha só.</p>
-</div>
 <div class="section" id="geracao-dos-modelos">
 <h1>Geração dos modelos</h1>
 <p>Os arquivos de <tt class="docutils literal">models/v1_0</tt> foram gerados pelo
@@ -465,6 +441,7 @@ partindo do esquema raiz <tt class="docutils literal">NFeABI_v1.00.xsd</tt> (que
 </span><span class="nb">export</span><span class="w"> </span><span class="nv">XSDATA_SCHEMA_NOTE</span><span class="o">=</span><span class="s2">&quot;PL_NFeABI_1.00_NT2026.001_v1.06&quot;</span><span class="w">
 </span><span class="nb">export</span><span class="w"> </span><span class="nv">XSDATA_HEADER</span><span class="o">=</span><span class="s1">$'Copyright 2026 KMEE\nLicense AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).'</span><span class="w">
 
+</span><span class="c1"># na raiz de um clone da nfelib
 </span>xsdata<span class="w"> </span>generate<span class="w"> </span>nfelib/nfeabi/schemas/v1_0/NFeABI_v1.00.xsd<span class="w"> </span><span class="se">\
 </span><span class="w">  </span>--package<span class="w"> </span>nfelib.nfeabi.odoo.v1_0<span class="w"> </span><span class="se">\
 </span><span class="w">  </span>--output<span class="o">=</span>odoo

@@ -3,13 +3,15 @@
 
 from pathlib import Path
 
+import nfelib
+from nfelib.nfeabi.bindings import v1_0 as bindings
+
 from odoo import fields
 from odoo.tests import TransactionCase, tagged
 
-from ..bindings import v1_0 as bindings
 from ..models.v1_0 import nfe_abi_v1_00, nfeabi_tipos_basico_v1_00
 
-SCHEMAS = Path(__file__).parents[1] / "schemas" / "v1_0"
+SCHEMAS = Path(nfelib.__file__).parent / "nfeabi" / "schemas" / "v1_0"
 
 # the list of access keys of gPagAntecipado is mapped to a single field
 SKIPPED_TAGS = {("nfeabi.10.tgpagantecipado", "chNFePagAnt")}
