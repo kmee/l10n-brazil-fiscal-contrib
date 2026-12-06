@@ -9,13 +9,12 @@ from unittest import mock
 
 from erpbrasil.assinatura import misc
 from lxml import etree
+from nfelib.nfag.bindings.v1_0 import EventoNfag
 
 from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import mute_logger
-
-from odoo.addons.l10n_br_nfag_spec.bindings.v1_0 import EventoNfag
 
 from ..constants.nfag import nfag_schema
 from ..models.document import nfag_check_digit

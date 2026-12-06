@@ -1,7 +1,9 @@
 # Copyright 2026 KMEE
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo.tools.misc import file_path
+from pathlib import Path
+
+import nfelib
 
 from odoo.addons.l10n_br_nfag_spec.models.v1_0.nfag_tipos_basico_v1_00 import (
     COFINS_CST,
@@ -36,4 +38,6 @@ NFAG_COFINS_CST = [code for code, _label in COFINS_CST]
 
 
 def nfag_schema(name):
-    return file_path(f"l10n_br_nfag_spec/schemas/v1_0/{name}_v1.00.xsd")
+    """Path of a NFAg schema shipped with nfelib."""
+    schemas = Path(nfelib.__file__).parent / "nfag" / "schemas" / "v1_0"
+    return str(schemas / f"{name}_v1.00.xsd")

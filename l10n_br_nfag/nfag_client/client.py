@@ -13,8 +13,7 @@ import gzip
 import re
 
 from brazil_fiscal_client.fiscal_client import FiscalClient
-
-from odoo.addons.l10n_br_nfag_spec.bindings.v1_0 import (
+from nfelib.nfag.bindings.v1_0 import (
     ConsSitNfag,
     ConsStatServNfag,
     EventoNfag,

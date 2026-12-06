@@ -370,69 +370,27 @@ ul.auto-toc {
 !! source digest: sha256:d86ed4d41cd0d4bf5380e0644aa8a03fb29e1b2bcedb484cd4efec6519c05e5e
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Alpha" src="https://img.shields.io/badge/maturity-Alpha-red.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/licence-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/kmee/l10n-brazil-fiscal-contrib/tree/18.0/l10n_br_nfag_spec"><img alt="kmee/l10n-brazil-fiscal-contrib" src="https://img.shields.io/badge/github-kmee%2Fl10n--brazil--fiscal--contrib-lightgray.png?logo=github" /></a></p>
-<p>Bindings Python e modelos abstratos da Nota Fiscal de Água e Saneamento
-Eletrônica (<tt class="docutils literal">NFAg</tt>, <tt class="docutils literal">modelo 75</tt>), gerados a partir dos esquemas XSD
-oficiais publicados no Portal NFAg da SVRS.</p>
+<p>Modelos abstratos da Nota Fiscal de Água e Saneamento Eletrônica
+(<tt class="docutils literal">NFAg</tt>, <tt class="docutils literal">modelo 75</tt>), gerados a partir dos esquemas XSD oficiais
+publicados no Portal NFAg da SVRS.</p>
 <p>O módulo não emite a NFAg: é a base do <tt class="docutils literal">l10n_br_nfag</tt>, que injeta
 estes mixins no documento fiscal (<tt class="docutils literal">l10n_br_fiscal.document</tt>) e nas
 suas linhas, no mesmo desenho do <tt class="docutils literal">l10n_br_nf3e_spec</tt> e dos módulos
 <tt class="docutils literal">l10n_br_nfe_spec</tt>, <tt class="docutils literal">l10n_br_cte_spec</tt> e <tt class="docutils literal">l10n_br_mdfe_spec</tt> da
 OCA.</p>
-<p>A biblioteca <tt class="docutils literal">nfelib</tt> 3.3.0 não tem a NFAg. Por isso este módulo traz,
-além dos modelos, os próprios bindings (<tt class="docutils literal">bindings/v1_0</tt>) e os esquemas
-(<tt class="docutils literal">schemas/v1_0</tt>) usados na validação do XML, até que eles entrem na
-<tt class="docutils literal">nfelib</tt> (ver o roteiro).</p>
-<div class="section" id="esquemas">
-<h1>Esquemas</h1>
-<p>Pacote <tt class="docutils literal">PL_NFAg_NT2026.004 RTC_1.01</tt>, o “Nota Técnica 2026.004 RTC
-v1.01” da página de documentos do Portal NFAg
-(<tt class="docutils literal"><span class="pre">https://dfe-portal.svrs.rs.gov.br/NFAG/Documentos</span></tt>), baixado em
-21/11/2026:</p>
-<ul class="simple">
-<li>URL:
-<tt class="docutils literal"><span class="pre">https://dfe-portal.svrs.rs.gov.br/NFAG/DownloadArquivoEstatico/?sistema=NFAG&amp;tipoArquivo=2&amp;nomeArquivo=PL_NFAg_NT2026.004%20RTC_1.01.zip</span></tt></li>
-<li>sha256 do zip:
-<tt class="docutils literal">b2a6d77da9ce288d5b16e38ab84071f61fa344dc988bc5f3f7cb3a7f67b703cc</tt></li>
-</ul>
-<p>É o leiaute 1.00 do MOC NFAg 1.00l (Anexo I, aprovado pelo Ato Técnico
-Conjunto RFB/SUFIS/CGIBS 2/2026) com o grupo <tt class="docutils literal">IBSCBS</tt> obrigatório no
-item, as mudanças da NT 2026.001 (vinculação de pagamento), da NT
-2026.002 e as da NT 2026.004 v1.01 (valor líquido
-<tt class="docutils literal">vItemLiq</tt>/<tt class="docutils literal">vProdLiq</tt>, faturamento agregado e agregador, grupo
-<tt class="docutils literal">gIBSCBS</tt> no processo referenciado e origem de quantidade “mínimo”),
-que entra em produção em 14/12/2026. Os arquivos estão como publicados,
-só com as quebras de linha e os espaços no fim da linha normalizados
-pelo <tt class="docutils literal"><span class="pre">pre-commit</span></tt>.</p>
-</div>
-<div class="section" id="geracao-dos-bindings">
-<h1>Geração dos bindings</h1>
-<p>Os arquivos de <tt class="docutils literal">bindings/v1_0</tt> foram gerados com o xsdata 25.7 pelo
-script <tt class="docutils literal">generate_bindings.py</tt> do
-<a class="reference external" href="https://github.com/akretion/nfelib">nfelib</a> (com os patches de
-<tt class="docutils literal">nfelib/generate_patches</tt>), com o <tt class="docutils literal">.xsdata.xml</tt> do nfelib e três
-diferenças:</p>
-<ul class="simple">
-<li>o pacote <tt class="docutils literal">odoo.addons.l10n_br_nfag_spec.bindings.v1_0</tt>;</li>
-<li><tt class="docutils literal">RelativeImports</tt> ligado, para que as importações não passem de 88
-colunas;</li>
-<li>as extensões <tt class="docutils literal">nfelib.CommonMixin</tt> das classes <tt class="docutils literal">Tnfag</tt>,
-<tt class="docutils literal">TprotNfag</tt>, <tt class="docutils literal">NfagProc</tt> e <tt class="docutils literal">EvCancNfag</tt>, como as do NF3e.</li>
-</ul>
-<pre class="code python literal-block">
-<span class="c1"># na raiz de um clone do nfelib, com os XSD em &lt;schemas&gt;</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">generate_bindings</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gb</span><span class="w">
-
-</span><span class="n">gb</span><span class="o">.</span><span class="n">SCHEMAS</span><span class="p">[</span><span class="s2">&quot;nfag&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gb</span><span class="o">.</span><span class="n">SchemaConfig</span><span class="p">(</span><span class="w">
-</span>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;nfag&quot;</span><span class="p">,</span><span class="w">
-</span>    <span class="n">schema_dir</span><span class="o">=</span><span class="s2">&quot;&lt;schemas&gt;&quot;</span><span class="p">,</span><span class="w">
-</span>    <span class="n">package</span><span class="o">=</span><span class="s2">&quot;odoo.addons.l10n_br_nfag_spec.bindings.v1_0&quot;</span><span class="p">,</span><span class="w">
-</span><span class="p">)</span><span class="w">
-</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;generate_bindings.py&quot;</span><span class="p">,</span> <span class="s2">&quot;nfag&quot;</span><span class="p">]</span><span class="w">
-</span><span class="n">gb</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
-</pre>
-<p>O arquivo <tt class="docutils literal">bindings/ruff.toml</tt> só desliga o E501 nos bindings gerados,
-cujos padrões do XSD são expressões regulares longas.</p>
+<div class="section" id="esquemas-e-bindings">
+<h1>Esquemas e bindings</h1>
+<p>Os esquemas XSD e os bindings Python vêm da biblioteca
+<a class="reference external" href="https://github.com/akretion/nfelib">nfelib</a>
+(<tt class="docutils literal">nfelib/nfag/schemas/v1_0</tt> e <tt class="docutils literal">nfelib.nfag.bindings.v1_0</tt>), que
+passou a trazer a NFAg. O módulo não guarda mais cópia deles.</p>
+<p>O pacote em uso é o <tt class="docutils literal">PL_NFAg_NT2026.004 RTC_1.02</tt> (leiaute 1.00 do MOC
+NFAg 1.00l com a NT 2026.004 RTC v1.02), publicado em 02/12/2026 na
+página de documentos do Portal NFAg
+(<tt class="docutils literal"><span class="pre">https://dfe-portal.svrs.rs.gov.br/NFAG/Documentos</span></tt>), com produção em
+14/12/2026. Em relação ao 1.01 ele acrescenta o grupo <tt class="docutils literal">gTribSN</tt> (IBS e
+CBS do Simples Nacional) no item e nos totais. Os dados do pacote ficam
+no <tt class="docutils literal">nfelib/nfag/bindings/v1_0/__init__.py</tt>.</p>
 </div>
 <div class="section" id="geracao-dos-modelos">
 <h1>Geração dos modelos</h1>
@@ -445,11 +403,12 @@ do esquema raiz <tt class="docutils literal">nfag_v1.00.xsd</tt> (que traz <tt c
 </span><span class="nb">export</span><span class="w"> </span><span class="nv">XSDATA_VERSION</span><span class="o">=</span><span class="m">10</span><span class="w">
 </span><span class="nb">export</span><span class="w"> </span><span class="nv">XSDATA_LANG</span><span class="o">=</span><span class="s2">&quot;portuguese&quot;</span><span class="w">
 </span><span class="nb">export</span><span class="w"> </span><span class="nv">XSDATA_CURRENCY_FIELD</span><span class="o">=</span>brl_currency_id<span class="w">
-</span><span class="nb">export</span><span class="w"> </span><span class="nv">XSDATA_SCHEMA_NOTE</span><span class="o">=</span><span class="s2">&quot;PL_NFAg_NT2026.004 RTC_1.01&quot;</span><span class="w">
+</span><span class="nb">export</span><span class="w"> </span><span class="nv">XSDATA_SCHEMA_NOTE</span><span class="o">=</span><span class="s2">&quot;PL_NFAg_NT2026.004 RTC_1.02&quot;</span><span class="w">
 </span><span class="nb">export</span><span class="w"> </span><span class="nv">XSDATA_HEADER</span><span class="o">=</span><span class="s1">$'Copyright 2026 KMEE\nLicense AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).'</span><span class="w">
 
-</span>xsdata<span class="w"> </span>generate<span class="w"> </span>schemas/v1_0/nfag_v1.00.xsd<span class="w"> </span><span class="se">\
-</span><span class="w">  </span>--package<span class="w"> </span>nfag.odoo.v1_0<span class="w"> </span><span class="se">\
+</span><span class="c1"># na raiz de um clone da nfelib
+</span>xsdata<span class="w"> </span>generate<span class="w"> </span>nfelib/nfag/schemas/v1_0/nfag_v1.00.xsd<span class="w"> </span><span class="se">\
+</span><span class="w">  </span>--package<span class="w"> </span>nfelib.nfag.odoo.v1_0<span class="w"> </span><span class="se">\
 </span><span class="w">  </span>--output<span class="o">=</span>odoo
 </pre>
 <p>O arquivo <tt class="docutils literal">nfag_v1_00.py</tt> sai vazio (o esquema raiz só declara o
@@ -479,12 +438,6 @@ Only for development or testing purpose, do not use in production.
 <div class="section" id="known-issues-roadmap">
 <h2><a class="toc-backref" href="#toc-entry-1">Known issues / Roadmap</a></h2>
 <ul class="simple">
-<li>Levar os esquemas e os bindings da NFAg para a <tt class="docutils literal">nfelib</tt>
-(<tt class="docutils literal">nfelib/nfag/schemas/v1_0</tt> e <tt class="docutils literal">nfelib/nfag/bindings/v1_0</tt>, com a
-entrada em <tt class="docutils literal">generate_bindings.py</tt>, as extensões no <tt class="docutils literal">.xsdata.xml</tt> e
-o registro em <tt class="docutils literal">CHANGELOG_SCHEMAS.md</tt>). Com eles publicados, este
-módulo passa a apontar <tt class="docutils literal">_nfag10_binding_module</tt> para a <tt class="docutils literal">nfelib</tt> e
-deixa de trazer <tt class="docutils literal">bindings/</tt> e <tt class="docutils literal">schemas/</tt>.</li>
 <li>Gerar os modelos dos eventos (<tt class="docutils literal">eventoNFAgTiposBasico_v1.00.xsd</tt>) se
 algum módulo precisar deles; hoje os eventos são montados direto com
 os bindings.</li>
