@@ -59,8 +59,10 @@ normal (``finNFGas`` 0, ``tpFat`` 1):
   ``nfgasProc`` com o protocolo;
 - monta, assina, valida e transmite o evento de cancelamento (110111).
 
-A transmissão usa um cliente próprio (``nfgas_client``) sobre o
-``brazil_fiscal_client``, no mesmo molde do cliente do ``l10n_br_bpe``.
+A transmissão usa o cliente da NFGas da ``nfelib``
+(``nfelib.nfgas.client.v1_0``), sobre o ``brazil_fiscal_client``. O
+``nfgas_client`` do módulo só acrescenta o envio do XML que o documento
+já assinou e validou.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -85,8 +87,8 @@ Fiscal Eletrônica do Gás - NFGas).
 
 A SVRS é o único autorizador publicado na página de serviços do Portal
 NFGas (``https://dfe-portal.svrs.rs.gov.br/NFGAS/Servicos``); os
-endereços de homologação e produção ficam em
-``nfgas_client/servers.py``.
+endereços de homologação e produção vêm da ``nfelib``
+(``nfelib/nfgas/client/v1_0/servers.py``).
 
 Usage
 =====
@@ -132,8 +134,6 @@ Transmissão
   métodos ``NFGasRecepcao``, ``NFGasRecepcaoEvento``,
   ``NFGasConsultaNF`` e ``NFGasStatusServicoNF``). A transmissão só foi
   testada contra um autorizador simulado.
-- Levar o ``nfgas_client`` para a ``nfelib`` (``nfelib/nfgas/client``),
-  junto com os bindings do ``l10n_br_nfgas_spec``.
 - Prazo do cancelamento (regra L11, autorização até 120 horas do mês
   anterior) e o evento de liberação de prazo do fisco (240170).
 - Contingência off-line (``tpEmis`` 2): ``dhCont``, ``xJust`` e o

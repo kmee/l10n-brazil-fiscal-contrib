@@ -406,8 +406,10 @@ síncrono, com o XML compactado em gzip e base64) e guarda o
 <tt class="docutils literal">nfgasProc</tt> com o protocolo;</li>
 <li>monta, assina, valida e transmite o evento de cancelamento (110111).</li>
 </ul>
-<p>A transmissão usa um cliente próprio (<tt class="docutils literal">nfgas_client</tt>) sobre o
-<tt class="docutils literal">brazil_fiscal_client</tt>, no mesmo molde do cliente do <tt class="docutils literal">l10n_br_bpe</tt>.</p>
+<p>A transmissão usa o cliente da NFGas da <tt class="docutils literal">nfelib</tt>
+(<tt class="docutils literal">nfelib.nfgas.client.v1_0</tt>), sobre o <tt class="docutils literal">brazil_fiscal_client</tt>. O
+<tt class="docutils literal">nfgas_client</tt> do módulo só acrescenta o envio do XML que o documento
+já assinou e validou.</p>
 <div class="admonition important">
 <p class="first admonition-title">Important</p>
 <p class="last">This is an alpha version, the data model and design can change at any time without warning.
@@ -444,8 +446,8 @@ Community”. Crie também uma série para o tipo de documento 76 (Nota
 Fiscal Eletrônica do Gás - NFGas).</p>
 <p>A SVRS é o único autorizador publicado na página de serviços do Portal
 NFGas (<tt class="docutils literal"><span class="pre">https://dfe-portal.svrs.rs.gov.br/NFGAS/Servicos</span></tt>); os
-endereços de homologação e produção ficam em
-<tt class="docutils literal">nfgas_client/servers.py</tt>.</p>
+endereços de homologação e produção vêm da <tt class="docutils literal">nfelib</tt>
+(<tt class="docutils literal">nfelib/nfgas/client/v1_0/servers.py</tt>).</p>
 </div>
 <div class="section" id="usage">
 <h1><a class="toc-backref" href="#toc-entry-2">Usage</a></h1>
@@ -492,8 +494,6 @@ Geral (<tt class="docutils literal"><span class="pre">http://www.portalfiscal.in
 métodos <tt class="docutils literal">NFGasRecepcao</tt>, <tt class="docutils literal">NFGasRecepcaoEvento</tt>,
 <tt class="docutils literal">NFGasConsultaNF</tt> e <tt class="docutils literal">NFGasStatusServicoNF</tt>). A transmissão só foi
 testada contra um autorizador simulado.</li>
-<li>Levar o <tt class="docutils literal">nfgas_client</tt> para a <tt class="docutils literal">nfelib</tt> (<tt class="docutils literal">nfelib/nfgas/client</tt>),
-junto com os bindings do <tt class="docutils literal">l10n_br_nfgas_spec</tt>.</li>
 <li>Prazo do cancelamento (regra L11, autorização até 120 horas do mês
 anterior) e o evento de liberação de prazo do fisco (240170).</li>
 <li>Contingência off-line (<tt class="docutils literal">tpEmis</tt> 2): <tt class="docutils literal">dhCont</tt>, <tt class="docutils literal">xJust</tt> e o
