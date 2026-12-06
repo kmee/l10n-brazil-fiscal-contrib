@@ -14,3 +14,7 @@ requests_pkcs12<1.23
 # the nfse10_ prefix upstream, together with the port of the contrib NFS-e
 # modules to the DPS stacked on the document by that same release.
 odoo-addon-l10n_br_nfse_nacional<18.0.2
+# Temporary: the DC-e, NFGas, NFAg and NF-e ABI schemas and bindings are in the
+# nfelib master (akretion/nfelib#187) and in no PyPI release yet (3.3.2 is the
+# latest). Replace by the plain release once nfelib publishes one.
+nfelib @ git+https://github.com/akretion/nfelib@1fcca74f03910f94b0ae38bc8c908f4a71e41e20
